@@ -1,6 +1,8 @@
 # polish 0.3.1
 * surface gt as_word argument autonum in polish_content_word.gt_tbl
 * Add new feature to polishing figures (including ggplots) to allow choosing to stretch or scaling images to fit placeholders.
+* Add `image_fit = "scale_down"` for pptx figures: images smaller than the placeholder keep their original size (centered), larger images are scaled down to fit.
+* Add `units` argument ("in", "cm", "mm", "px") to `polish_content_pptx.ggplot()` and ("in", "cm", "mm") to `polish_content_pptx.file_png()`.
 * add outputting html chunks to word documents
 
 # polish 3.0.0
