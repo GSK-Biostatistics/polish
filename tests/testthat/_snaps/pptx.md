@@ -57,7 +57,7 @@
                     <a:p>
                       <a:pPr algn="r" marL="63500" marR="63500">
                         <a:lnSpc>
-                          <a:spcPct val="100000"/>
+                          <a:spcPct val="[...]"/>
                         </a:lnSpc>
                         <a:spcBef>
                           <a:spcPts val="500"/>
@@ -122,7 +122,7 @@
                     <a:p>
                       <a:pPr algn="l" marL="63500" marR="63500">
                         <a:lnSpc>
-                          <a:spcPct val="100000"/>
+                          <a:spcPct val="[...]"/>
                         </a:lnSpc>
                         <a:spcBef>
                           <a:spcPts val="500"/>
@@ -189,7 +189,7 @@
                     <a:p>
                       <a:pPr algn="r" marL="63500" marR="63500">
                         <a:lnSpc>
-                          <a:spcPct val="100000"/>
+                          <a:spcPct val="[...]"/>
                         </a:lnSpc>
                         <a:spcBef>
                           <a:spcPts val="500"/>
@@ -246,7 +246,7 @@
                     <a:p>
                       <a:pPr algn="l" marL="63500" marR="63500">
                         <a:lnSpc>
-                          <a:spcPct val="100000"/>
+                          <a:spcPct val="[...]"/>
                         </a:lnSpc>
                         <a:spcBef>
                           <a:spcPts val="500"/>
@@ -305,7 +305,7 @@
                     <a:p>
                       <a:pPr algn="r" marL="63500" marR="63500">
                         <a:lnSpc>
-                          <a:spcPct val="100000"/>
+                          <a:spcPct val="[...]"/>
                         </a:lnSpc>
                         <a:spcBef>
                           <a:spcPts val="500"/>
@@ -366,7 +366,7 @@
                     <a:p>
                       <a:pPr algn="l" marL="63500" marR="63500">
                         <a:lnSpc>
-                          <a:spcPct val="100000"/>
+                          <a:spcPct val="[...]"/>
                         </a:lnSpc>
                         <a:spcBef>
                           <a:spcPts val="500"/>
