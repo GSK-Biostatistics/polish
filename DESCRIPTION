@@ -37,6 +37,7 @@ Imports:
     webshot2,
     xml2
 Suggests: 
+    rvg,
     testthat (>= 3.0.0), 
     withr
 Config/testthat/edition: 3
