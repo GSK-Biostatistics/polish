@@ -139,6 +139,11 @@ gt_internal <- function(name) {
 #' Builds a template with the installed gt from a zero-row copy of the input's
 #' `_data` (so columns match) and fills in the top-level components and
 #' `_options` rows the input lacks. Existing values are never overwritten.
+#'
+#' Components present on the input but absent from the template are kept and
+#' appended after the template's components. gt adds several components lazily
+#' (for example `_col_merge`, created by the `cols_merge*()` functions), so a
+#' freshly built skeleton is not a superset of an arbitrary table's structure.
 #' @noRd
 repair_gt <- function(x) {
   base <- gt::gt(x[["_data"]][0, , drop = FALSE])
@@ -150,7 +155,10 @@ repair_gt <- function(x) {
   b <- base[["_options"]]
   x[["_options"]] <- rbind(o, b[!b$parameter %in% o$parameter, ])
 
-  structure(x[names(base)], class = class(base))
+  # keep components the template does not know about rather than dropping them
+  keep <- c(names(base), setdiff(names(x), names(base)))
+
+  structure(x[keep], class = class(base))
 }
 
 #' Extract the single `a:tbl` node from gt PowerPoint OOXML

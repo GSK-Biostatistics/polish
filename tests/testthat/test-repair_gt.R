@@ -58,3 +58,69 @@ test_that("repair_gt() is idempotent and preserves existing values", {
     )
   }
 })
+
+# Complex tables ----------------------------------------------------------
+#
+# Fixtures built with cols_merge(), summary_rows(), grand_summary_rows() and
+# row groups -- the kind of structure {tfrmt} produces. gt creates some
+# components lazily, so a freshly built skeleton is not a superset of an
+# arbitrary table's structure.
+
+complex_gt <- function(version) {
+  readRDS(test_path("fixtures", sprintf("complex_gt_%s.RDS", version)))
+}
+
+complex_versions <- c("1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0")
+
+test_that("repair_gt() keeps components absent from a fresh skeleton", {
+  skip_if_not_installed("gt")
+
+  for (v in complex_versions) {
+    old <- complex_gt(v)
+    fixed <- repair_gt(old)
+
+    expect_true("_col_merge" %in% names(fixed))
+    expect_identical(fixed[["_col_merge"]], old[["_col_merge"]])
+    expect_true(all(names(old) %in% names(fixed)))
+  }
+})
+
+test_that("repair_gt() renders complex tables identically to current gt", {
+  skip_if_not_installed("gt")
+  strip_ids <- function(x) {
+    gsub('id="[a-z]+"|#[a-z]{10}', "", as.character(gt::as_raw_html(x)))
+  }
+
+  current <- strip_ids(complex_gt("1.4.0"))
+  for (v in complex_versions) {
+    expect_identical(strip_ids(repair_gt(complex_gt(v))), current)
+  }
+})
+
+test_that("repair_gt() preserves merged columns in rendered output", {
+  skip_if_not_installed("gt")
+
+  for (v in complex_versions) {
+    html <- as.character(gt::as_raw_html(repair_gt(complex_gt(v))))
+    expect_true(grepl(" / ", html, fixed = TRUE))
+  }
+})
+
+test_that("repair_gt() leaves a current-version table unchanged", {
+  skip_if_not_installed("gt")
+
+  current <- complex_gt("1.4.0")
+  fixed <- repair_gt(current)
+
+  for (nm in names(current)) {
+    expect_identical(fixed[[nm]], current[[nm]])
+  }
+})
+
+test_that("repair_gt() makes complex old tables renderable as Word", {
+  skip_if_not_installed("gt")
+
+  for (v in complex_versions) {
+    expect_no_error(gt::as_word(repair_gt(complex_gt(v))))
+  }
+})
