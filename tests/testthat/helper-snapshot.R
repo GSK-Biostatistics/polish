@@ -12,6 +12,7 @@ transform_polish <- function(x) {
   x <- gsub('a:sym typeface=".*"', 'a:sym typeface="[...]"', x)
   x <- gsub('a:latin typeface=".*"', 'a:latin typeface="[...]"', x)
   x <- gsub('a:gridCol w=".*"', 'a:gridCol w="[...]"', x)
+  x <- gsub('a:spcPct val=".*"', 'a:spcPct val="[...]"', x)
 
   x
 }
