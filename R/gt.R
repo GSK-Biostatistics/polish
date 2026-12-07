@@ -15,7 +15,7 @@ polish_content_word.gt_group <- function(x, inline = FALSE, keep_with_next = TRU
 
   xml_list <- list()
   for(i in 1:nrow(x$gt_tbls)){
-    xml <- gt::as_word(repair_gt(grp_pull(x,i)), keep_with_next = keep_with_next, autonum = autonum)
+    xml <- gt::as_word(grp_pull(x,i), keep_with_next = keep_with_next, autonum = autonum)
     xml_list[[length(xml_list)+1]] <- xml
 
     # Add empty line between the tables
@@ -192,7 +192,7 @@ fit_pptx_table_width <- function(tbl, width, full_width = TRUE) {
   ## scale if full_width = TRUE or the table is wider than the placeholder
   ## scale to fill the placeholder width, preserving column proportions
   if (full_width | (natural > width)) {
-    
+
     target <- width
     emu <- round(target * 914400)
 
