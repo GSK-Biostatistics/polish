@@ -37,10 +37,10 @@ test_that("fit_pptx_table_width respects full_width parameter", {
   col_widths_scaled <- sum(as.numeric(xml2::xml_attr(grid_cols_scaled, "w")))
 
   expect_equal(result_width_shrunk, 1.0, tolerance = 0.01,
-    label = "full_width = FALDE but wider should scale to placeholder width"
+    label = "full_width = FALSE but wider should scale to placeholder width"
   )
   expect_equal(col_widths_scaled, 1.0 * 914400,
-    label = "full_width = FALDE but wider should scale to placeholder width"
+    label = "full_width = FALSE but wider should scale to placeholder width"
   )
 
   # Test 3: full_width = FALSE keeps natural width when it fits
